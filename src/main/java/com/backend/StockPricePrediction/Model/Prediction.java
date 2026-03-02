@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @Table(name = "predictions")
-public class Predicton {
+public class Prediction {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
