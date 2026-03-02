@@ -14,7 +14,7 @@ public class MLPredictionResponseDTO {
     private Double actualClose;
 
     @JsonProperty("predicted_next_close")
-    private Double predictedClose;
+    private Double predictedNextClose;
 
     @JsonProperty("actual_date")
     private LocalDate actualDate;
