@@ -2,6 +2,7 @@ package com.backend.StockPricePrediction.External;
 
 import com.backend.StockPricePrediction.DTO.HistoricalResponseDTO;
 import com.backend.StockPricePrediction.DTO.MLPredictionResponseDTO;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -10,6 +11,7 @@ public class MLClient {
 
     private final RestTemplate restTemplate;
 
+    @Value("${ml.service.url}")
     private String mlServiceUrl;
 
     public MLClient(RestTemplate restTemplate) {

@@ -7,6 +7,7 @@ import com.backend.StockPricePrediction.External.MLClient;
 import com.backend.StockPricePrediction.Model.Prediction;
 import com.backend.StockPricePrediction.Repository.PredictionRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,6 +17,8 @@ import java.time.LocalDateTime;
 public class PredictionService {
 
     private final MLClient mlClient;
+
+    @Autowired
     private final PredictionRepository predictionRepository;
 
     public DashboardResponseDTO predict(String symbol) {
@@ -46,6 +49,8 @@ public class PredictionService {
         prediction.setActualPrice(currentPrice);
         prediction.setPredictedPrice(predictedPrice);
         prediction.setPredictionDate(mlPredictionResponseDTO.getPredictedDate());
+
+        predictionRepository.save(prediction);
 
         DashboardResponseDTO response = new DashboardResponseDTO();
         response.setSymbol(symbol.toUpperCase());
