@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './App.css'
+import './index.css'
 import HeroSection from './components/HeroSection';
 import PredictionResults from './components/PredictionResults';
 import { predictPrice } from './services/predictService';
@@ -36,20 +36,21 @@ function App() {
   }
   
   return (
-    <>
-      <HeroSection 
-        symbol={symbol}
-        setSymbol={setSymbol}
-        onPredict={onPredict}
-        loading={loading}
-      />
+    <div className='w-full bg-linear-to-br from-indigo-900 via-blue-900 to-purple-900 min-h-screen'>
+      <div className='max-w-6xl mx-auto px-4 py-10'>
+        <HeroSection 
+          symbol={symbol}
+          setSymbol={setSymbol}
+          onPredict={onPredict}
+          loading={loading}
+        />
 
-      <PredictionResults 
-        predictions={predictions}
-        clearPredictions={clearPredictions}
-      />
-
-    </>
+        <PredictionResults 
+          predictions={predictions}
+          clearPredictions={clearPredictions}
+        />
+      </div>
+    </div>
   )
 }
 

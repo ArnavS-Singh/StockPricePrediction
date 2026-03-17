@@ -5,7 +5,7 @@ const PredictionCard = ({ data }) => {
     const change = data.predictedPrice - data.actualPrice;
     const changePercent = ((change / data.actualPrice) * 100).toFixed(2);
 
-    const isPositive = change >= 0;
+    const isPositive = data.change >= 0;
 
     return (
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 text-white shadow-lg">
@@ -18,22 +18,22 @@ const PredictionCard = ({ data }) => {
                     </p>
                 </div>
 
-                <div className="bg-green-500/20 text-green-400 p-2 rounded-lg">
-                📈
+                <div className={`p-2 rounded-lg ${isPositive ? "bg-green-500/20 text-green-400" : "bg-red-500/20 text-red-400"}`}>
+                {isPositive ? "📈" : "📉"}
                 </div>
             </div>
 
             <div className="mb-4">
-                <p className="text-gray-400 text-sm">CURRENT PRICE</p>
+                <p className="text-gray-300 text-sm"> CURRENT PRICE</p>
                 <p className="text-2xl font-bold">
-                ₹{data.actualPrice}
+                ₹{data.actualPrice.toFixed(2)}
                 </p>
             </div>
 
             <div className="mb-4">
-                <p className="text-gray-400 text-sm">AI PREDICTION</p>
+                <p className="text-gray-300 text-sm"> PREDICTED PRICE </p>
                 <p className="text-xl font-semibold">
-                ₹{data.predictedPrice}
+                ₹{data.predictedPrice.toFixed(2)}
                 </p>
             </div>
 
@@ -56,8 +56,8 @@ const PredictionCard = ({ data }) => {
 
             <div className="flex justify-between text-sm text-gray-400 border-t border-gray-700 pt-3">
 
-                <span>• Confidence: {data.confidenceLevel}</span>
-                <span>• 1 day forecast</span>
+                <span>• Confidence: {data.confidence}</span>
+                <span>• {data.forecastHorizon}</span>
             </div>
         </div>
     );

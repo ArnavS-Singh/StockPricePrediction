@@ -4,10 +4,10 @@ const PredictionResults = ({ predictions, clearPredictions }) => {
     if (!predictions.length) return null;
 
     return (
-        <div className="mt-10 max-w-6xl mx-auto px-4">
+        <div className="mt-6 mb-8">
             <div className="flex justify-between items-center mb-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4">
                 <div>
-                    <h2 className="text-xl font-semibold text-white">AI Predictions</h2>
+                    <h2 className="text-xl font-semibold text-white"> Predictions</h2>
                     <p className="text-gray-300 text-sm">
                         {predictions.length} stocks analyzed
                     </p>
