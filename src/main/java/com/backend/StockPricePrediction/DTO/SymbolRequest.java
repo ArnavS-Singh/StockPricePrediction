@@ -9,7 +9,7 @@ public class SymbolRequest {
 
     @NotBlank(message = "Stock Symbol cannot be empty")
     @Pattern(
-            regexp = "^[A-Za-z]{2,10}$",
+            regexp = "^[A-Z0-9]+$",
             message = "Stock Symbol must contain only alphabets"
     )
     private String symbol;
