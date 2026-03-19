@@ -39,6 +39,10 @@ public class StockService {
 
     public List<String> search(String query) {
 
+        if (query == null || query.trim().isEmpty()){
+            return List.of();
+        }
+
         return symbols.stream()
                 .filter(sym -> sym.toLowerCase().contains(query.toLowerCase()))
                 .limit(10)
