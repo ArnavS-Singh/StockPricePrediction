@@ -16,6 +16,7 @@ const PredictionResults = ({ predictions, clearPredictions }) => {
                 <button
                     onClick={clearPredictions}
                     className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg"
+                    disabled={predictions.length === 0}
                 >
                 Clear All
                 </button>

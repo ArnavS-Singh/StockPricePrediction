@@ -8,7 +8,10 @@ const api = axios.create({
 });
 
 export const predictPrice = async (symbol) => {
-    const res = await api.post("/predict", {symbol});
+
+    const res = await api.post("/predict", {
+        symbol: symbol
+    });
     
     const transformed = {
         symbol: res.data.symbol,

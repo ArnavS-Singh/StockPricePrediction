@@ -6,6 +6,7 @@ import NavBar from './components/Navbar';
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import HistoricalDataPage from './pages/HistoricalDataPage';
 import PredictPage from './pages/PredictPage';
+import { predictPrice } from './services/predictService'
 
 function App() {
   
@@ -39,42 +40,44 @@ function App() {
   return (
     <BrowserRouter>
       <div className='w-full bg-linear-to-br from-indigo-900 via-blue-900 to-purple-900 min-h-screen'>
+        
         <NavBar />
+        
+        <div className='max-w-6xl mx-auto px-4 py-10' > 
+          <Routes>
+            
+            <Route 
+                path="/" 
+                element={<PredictPage 
+                            symbol={symbol}
+                            setSymbol={setSymbol}
+                            onPredict={onPredict}
+                            loading={loading}
+                            predictions={predictions}
+                            clearPredictions={clearPredictions} 
+                          />
+                        } 
+            />
 
-        <Routes>
-          
-          <Route 
-              path="/" 
-              element={<PredictPage 
-                          symbol={symbol}
-                          setSymbol={setSymbol}
-                          onPredict={onPredict}
-                          loading={loading}
-                          predictions={predictions}
-                          clearPredictions={clearPredictions} 
-                        />
-                      } 
-          />
+            <Route 
+                path="/predict" 
+                element={<PredictPage 
+                            symbol={symbol}
+                            setSymbol={setSymbol}
+                            onPredict={onPredict}
+                            loading={loading}
+                            predictions={predictions}
+                            clearPredictions={clearPredictions} 
+                          />
+                        } 
+            />
+            
+            <Route path="/historical" element={<HistoricalDataPage />} />
 
-          <Route 
-              path="/predict" 
-              element={<PredictPage 
-                          symbol={symbol}
-                          setSymbol={setSymbol}
-                          onPredict={onPredict}
-                          loading={loading}
-                          predictions={predictions}
-                          clearPredictions={clearPredictions} 
-                        />
-                      } 
-          />
-          
-          <Route path="/" element={<HistoricalDataPage />} />
+          </Routes>
 
-        </Routes>
-      
+        </div>
       </div>
-
     </BrowserRouter>
   )
 }

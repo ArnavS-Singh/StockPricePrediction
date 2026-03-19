@@ -1,6 +1,6 @@
 import React from "react";
 import { searchStocks } from "../services/searchService";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const popularSymbols = [
     "RELIANCE",
@@ -14,28 +14,87 @@ const popularSymbols = [
 function HeroSection({ symbol, setSymbol, onPredict, loading }) {
 
     const [suggestions, setSuggestions] = useState([]);
+    const [highlightIndex, setHighlightIndex] = useState(-1);
+
+    const itemRefs = useRef([]);
+    const dropdownRef = useRef();
+    const latestQueryRef = useRef("");
 
     const handleKeyDown = (e) => {
-        if (e.key === "Enter"){
-            onPredict();
+        
+        if (e.key === "ArrowDown"){
+            e.preventDefault();
+
+            setHighlightIndex( (prev) => 
+                prev < suggestions.length - 1 ? prev + 1 : prev);
+        }
+
+        else if (e.key === "ArrowUp") {
+            e.preventDefault();
+
+            setHighlightIndex( (prev) =>
+                prev > 0 ? prev - 1 : 0 );
+        }
+        
+        else if (e.key === "Enter"){
+            e.preventDefault();
+
+            if (highlightIndex >= 0) {
+                const selected = suggestions[highlightIndex];
+                setSymbol(selected);
+                onPredict(selected);
+            }
+            else{
+                onPredict(symbol);
+            }
         }
     };
+
+    useEffect(() => {
+            if (highlightIndex >= 0 && itemRefs.current[highlightIndex]) {
+                itemRefs.current[highlightIndex].scrollIntoView({
+                block: "nearest",
+                behavior: "smooth"
+            });
+        }
+    }, [highlightIndex]);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setSuggestions([]);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
 
     const handleChange = async (e) => {
         const value = e.target.value.toUpperCase();
         setSymbol(value);
+        setHighlightIndex(-1);
 
-        if (value.length > 1){
-            try {
-                const results = await searchStocks(value);
-                setSuggestions(results)
-            }
-            catch(err) {
-                console.error(err);
+        if (!value || value.trim() === ""){
+            setSuggestions([]);
+            return;
+        }
+
+        latestQueryRef.current = value;
+
+        
+        try {
+            const results = await searchStocks(value);
+            
+            if (latestQueryRef.current === value){
+                setSuggestions(results);
             }
         }
-        else {
-            setSuggestions([])
+        catch(err) {
+            console.error(err);
         }
     };
 
@@ -52,7 +111,7 @@ function HeroSection({ symbol, setSymbol, onPredict, loading }) {
                 </p>
 
                 <div className="flex gap-3 justify-center mb-8">
-                    <div className="relative flex-1">
+                    <div ref={dropdownRef} className="relative flex-1">
                         <input 
                             type="text"
                             placeholder="Enter Stock Symbol (e.g. INFY)"
@@ -65,15 +124,24 @@ function HeroSection({ symbol, setSymbol, onPredict, loading }) {
                         />
 
                         {suggestions.length > 0 && (
-                            <div className="absolute w-full bg-gray-800 border border-gray-600 rounded-lg mt-1 text-left z-10">
-                                {suggestions.map((sym) => (
+                            
+                            <div className="absolute w-full bg-gray-800 border border-gray-600 rounded-lg mt-1 text-left z-10 
+                                max-h-60 overflow-y-auto">
+
+                                {suggestions.map((sym, index) => (
                                     <div 
                                         key={sym}
+                                        ref={(el) => (itemRefs.current[index] = el)}
                                         onClick={() => {
                                             setSymbol(sym)
                                             setSuggestions([])
+                                            onPredict();
                                         }}
-                                        className="px-4 py-2 hover:bg-gray-700 cursor-pointer text-white"
+                                        className={`px-4 py-2 cursor-pointer ${
+                                            index === highlightIndex
+                                            ? "bg-blue-600 text-white"
+                                            : "hover:bg-gray-700 text-white"
+                                        }`}
                                     >
                                         {sym}
                                     </div>
