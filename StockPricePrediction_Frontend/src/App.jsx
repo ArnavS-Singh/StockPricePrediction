@@ -15,18 +15,18 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const onPredict = async () => {
-    if (!symbol) return;
+  const onPredict = async (inputSymbol) => {
+    const finalSymbol = inputSymbol || symbol;
+
+    if (!finalSymbol || finalSymbol.trim() === "") return;
 
     setLoading(true);
-    setError(null);
 
     try {
       const data = await predictPrice(symbol);
       setPredictions(prev => [...prev, data]);
     } 
     catch (err) {
-      setError("Prediction failed");
       console.error(err);
     }
 
