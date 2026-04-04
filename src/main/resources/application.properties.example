@@ -1,0 +1,11 @@
+spring.application.name=StockPricePrediction
+
+spring.datasource.url=jdbc:mysql://localhost:3306/db_name
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+ml.service.url=your_ml_service_url
