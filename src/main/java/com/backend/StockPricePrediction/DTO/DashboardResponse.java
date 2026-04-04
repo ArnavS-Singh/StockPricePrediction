@@ -6,7 +6,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-public class DashboardResponseDTO {
+public class DashboardResponse {
     private String symbol;
     private Double currentPrice;
     private Double predictedPrice;

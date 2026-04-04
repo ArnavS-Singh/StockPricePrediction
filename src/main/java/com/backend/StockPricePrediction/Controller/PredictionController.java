@@ -1,7 +1,7 @@
 package com.backend.StockPricePrediction.Controller;
 
-import com.backend.StockPricePrediction.DTO.DashboardResponseDTO;
-import com.backend.StockPricePrediction.DTO.HistoricalResponseDTO;
+import com.backend.StockPricePrediction.DTO.DashboardResponse;
+import com.backend.StockPricePrediction.DTO.HistoricalResponse;
 import com.backend.StockPricePrediction.DTO.SymbolRequest;
 import com.backend.StockPricePrediction.Services.PredictionService;
 import com.backend.StockPricePrediction.Services.StockService;
@@ -23,12 +23,12 @@ public class PredictionController {
     private final StockService stockService;
 
     @PostMapping("/predict")
-    public DashboardResponseDTO predict(@Valid @RequestBody SymbolRequest request){
+    public DashboardResponse predict(@Valid @RequestBody SymbolRequest request){
         return predictionService.predict(request.getSymbol());
     }
 
     @GetMapping("/historical/{symbol}")
-    public HistoricalResponseDTO getHistorical(@PathVariable String symbol){
+    public HistoricalResponse getHistorical(@PathVariable String symbol){
         return predictionService.getHistorical(symbol);
     }
 

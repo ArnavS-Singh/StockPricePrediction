@@ -1,8 +1,8 @@
 package com.backend.StockPricePrediction.Services;
 
-import com.backend.StockPricePrediction.DTO.DashboardResponseDTO;
-import com.backend.StockPricePrediction.DTO.HistoricalResponseDTO;
-import com.backend.StockPricePrediction.DTO.MLPredictionResponseDTO;
+import com.backend.StockPricePrediction.DTO.DashboardResponse;
+import com.backend.StockPricePrediction.DTO.HistoricalResponse;
+import com.backend.StockPricePrediction.DTO.MLPredictionResponse;
 import com.backend.StockPricePrediction.External.MLClient;
 import com.backend.StockPricePrediction.Model.Prediction;
 import com.backend.StockPricePrediction.Repository.PredictionRepository;
@@ -21,11 +21,11 @@ public class PredictionService {
     @Autowired
     private final PredictionRepository predictionRepository;
 
-    public DashboardResponseDTO predict(String symbol) {
-        MLPredictionResponseDTO mlPredictionResponseDTO = mlClient.getPrediction(symbol);
+    public DashboardResponse predict(String symbol) {
+        MLPredictionResponse mlPredictionResponse = mlClient.getPrediction(symbol);
 
-        Double currentPrice = mlPredictionResponseDTO.getActualClose();
-        Double predictedPrice = mlPredictionResponseDTO.getPredictedNextClose();
+        Double currentPrice = mlPredictionResponse.getActualClose();
+        Double predictedPrice = mlPredictionResponse.getPredictedNextClose();
 
         Double change = predictedPrice - currentPrice;
         Double changePercent = (change / currentPrice) * 100;
@@ -48,11 +48,11 @@ public class PredictionService {
         prediction.setStockSymbol(symbol.toUpperCase());
         prediction.setActualPrice(currentPrice);
         prediction.setPredictedPrice(predictedPrice);
-        prediction.setPredictionDate(mlPredictionResponseDTO.getPredictedDate());
+        prediction.setPredictionDate(mlPredictionResponse.getPredictedDate());
 
         predictionRepository.save(prediction);
 
-        DashboardResponseDTO response = new DashboardResponseDTO();
+        DashboardResponse response = new DashboardResponse();
         response.setSymbol(symbol.toUpperCase());
         response.setCurrentPrice(currentPrice);
         response.setPredictedPrice(predictedPrice);
@@ -65,7 +65,7 @@ public class PredictionService {
         return response;
     }
 
-    public HistoricalResponseDTO getHistorical(String symbol){
+    public HistoricalResponse getHistorical(String symbol){
         return mlClient.getHistoricalData(symbol);
     }
 

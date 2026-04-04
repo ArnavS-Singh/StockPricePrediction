@@ -1,7 +1,7 @@
 package com.backend.StockPricePrediction.External;
 
-import com.backend.StockPricePrediction.DTO.HistoricalResponseDTO;
-import com.backend.StockPricePrediction.DTO.MLPredictionResponseDTO;
+import com.backend.StockPricePrediction.DTO.HistoricalResponse;
+import com.backend.StockPricePrediction.DTO.MLPredictionResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -18,7 +18,7 @@ public class MLClient {
         this.restTemplate = restTemplate;
     }
 
-    public MLPredictionResponseDTO getPrediction(String symbol) {
+    public MLPredictionResponse getPrediction(String symbol) {
 
         var request = new java.util.HashMap<String, String>();
         request.put("symbol", symbol);
@@ -26,16 +26,16 @@ public class MLClient {
         return restTemplate.postForObject(
                 mlServiceUrl + "/predict",
                 request,
-                MLPredictionResponseDTO.class
+                MLPredictionResponse.class
         );
     }
 
-    public HistoricalResponseDTO getHistoricalData(String symbol) {
+    public HistoricalResponse getHistoricalData(String symbol) {
         String url = mlServiceUrl + "/historical/" + symbol;
 
         return restTemplate.getForObject(
                 url,
-                HistoricalResponseDTO.class
+                HistoricalResponse.class
         );
     }
 }

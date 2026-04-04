@@ -5,7 +5,7 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Data
-public class HistoricalDataPointDTO {
+public class HistoricalDataPoint {
      private LocalDate date;
      private Double open;
      private Double high;

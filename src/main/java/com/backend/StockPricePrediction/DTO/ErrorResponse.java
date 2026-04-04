@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Builder
 @Data
-public class ErrorResponseDTO {
+public class ErrorResponse {
 
     private int status;
     private String error;

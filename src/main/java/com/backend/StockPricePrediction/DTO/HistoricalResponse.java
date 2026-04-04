@@ -5,8 +5,8 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class HistoricalResponseDTO {
+public class HistoricalResponse {
 
     private String symbol;
-    private List <HistoricalDataPointDTO> data;
+    private List <HistoricalDataPoint> data;
 }
