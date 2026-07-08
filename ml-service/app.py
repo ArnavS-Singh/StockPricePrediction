@@ -8,25 +8,17 @@ import pandas as pd
 import ta
 from datetime import datetime, timedelta
 
-# Initialize FastAPI
 app = FastAPI(title="Indian Stock Price Prediction API")
 
-
-# Load Model & Scaler
 model = tf.keras.models.load_model("stock_model.h5", compile=False)
 scaler = joblib.load("scaler.save")
 
-
-# Fixed Configuration
 HISTORY_YEARS = 10
-BUFFER_DAYS = 120   # internal buffer for stable indicators
+BUFFER_DAYS = 120   
 
-
-# Request Model
 class PredictionRequest(BaseModel):
     symbol: str
 
-# Fetch 10 Years Data
 def fetch_stock_data(symbol):
 
     yahoo_symbol = f"{symbol.upper()}.NS"
@@ -46,7 +38,6 @@ def fetch_stock_data(symbol):
 
     return df
 
-# Add Technical Indicators
 def add_indicators(df):
 
     close = df['Close'].squeeze()
@@ -61,7 +52,6 @@ def add_indicators(df):
 
     return df
 
-# Prepare Model Input
 def prepare_sequences(df):
 
     feature_columns = [
@@ -84,14 +74,10 @@ def prepare_sequences(df):
 
     return X_1, X_3, X_5
 
-
-
-# Health Check
 @app.get("/")
 def home():
     return {"status": "Indian Stock ML API Running 🚀"}
 
-# Prediction Endpoint
 @app.post("/predict")
 def predict_stock(request: PredictionRequest):
 
@@ -104,19 +90,15 @@ def predict_stock(request: PredictionRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-    # Get latest actual close
     actual_close = float(df['Close'].iloc[-1])
     actual_date = df.index[-1].strftime("%Y-%m-%d")
 
-    # Predict next close
     pred_scaled = model.predict([X_1, X_3, X_5], verbose=0)
 
     dummy = np.zeros((1, scaler.n_features_in_))
-    dummy[0, 3] = pred_scaled[0][0]  # Close index = 3
+    dummy[0, 3] = pred_scaled[0][0]  
     predicted_close = float(scaler.inverse_transform(dummy)[0, 3])
 
-
-    # Compute next business day
     predicted_date = (df.index[-1] + pd.tseries.offsets.BDay(1)).strftime("%Y-%m-%d")
 
     return {
