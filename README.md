@@ -57,16 +57,21 @@ StockPricePrediction/
 │       ├── services/          
 │       ├── App.jsx
 │       └── main.jsx
-└── backend/
-    └── src/main/java/com/backend/StockPricePrediction/
-        ├── Controller/        
-        ├── Services/          
-        ├── Repository/        
-        ├── Model/             
-        ├── DTO/               
-        ├── Config/            
-        ├── Exception/         
-        └── External/          
+├── backend/
+│   └── src/main/java/com/backend/StockPricePrediction/
+│       ├── Controller/        
+│       ├── Services/          
+│       ├── Repository/        
+│       ├── Model/             
+│       ├── DTO/               
+│       ├── Config/            
+│       ├── Exception/         
+│       └── External/
+└── ml-service/
+    ├── app.py
+    ├── requirements.txt
+    ├── scaler.save
+    └── stock_model.h5     
 ```
 
 ---
@@ -76,8 +81,8 @@ StockPricePrediction/
 ### 1. ML Service
 
 ```bash
-pip install fastapi uvicorn tensorflow yfinance pandas ta joblib
-uvicorn main:app --reload
+pip install -r requirements.txt
+uvicorn app:app --reload
 ```
 
 > Ensure `stock_model.h5` and `scaler.save` are in the ML service directory before starting.
