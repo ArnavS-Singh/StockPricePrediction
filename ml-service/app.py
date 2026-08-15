@@ -3,10 +3,10 @@ from pydantic import BaseModel
 import tensorflow as tf
 import numpy as np
 import joblib
-import yfinance as yf
 import pandas as pd
 import ta
 from datetime import datetime, timedelta
+from jugaad_data.nse import stock_df
 
 # Initialize FastAPI
 app = FastAPI(title="Indian Stock Price Prediction API")
@@ -29,20 +29,32 @@ class PredictionRequest(BaseModel):
 # Fetch 10 Years Data
 def fetch_stock_data(symbol):
 
-    yahoo_symbol = f"{symbol.upper()}.NS"
-
-    end_date = datetime.today()
+    end_date = datetime.today().date()
     start_date = end_date - timedelta(days=365 * HISTORY_YEARS)
 
-    df = yf.download(
-        yahoo_symbol,
-        start=start_date.strftime("%Y-%m-%d"),
-        end=end_date.strftime("%Y-%m-%d"),
-        progress=False
+    df = stock_df(
+        symbol=symbol.upper(),
+        from_date=start_date,
+        to_date=end_date,
+        series="EQ"
     )
 
     if df.empty:
         raise ValueError("Invalid NSE stock symbol")
+
+    df["DATE"] = pd.to_datetime(df["DATE"])
+    df.set_index("DATE", inplace=True)
+    df.sort_index(inplace=True)
+
+    df = df.rename(columns={
+        "OPEN": "Open",
+        "HIGH": "High",
+        "LOW": "Low",
+        "CLOSE": "Close",
+        "VOLUME": "Volume"
+    })
+
+    df = df[["Open", "High", "Low", "Close", "Volume"]]
 
     return df
 

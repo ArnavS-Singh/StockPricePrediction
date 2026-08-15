@@ -3,6 +3,7 @@ uvicorn
 tensorflow
 numpy
 joblib
-yfinance
+jugaad-data
 pandas
 ta
+scikit-learn
